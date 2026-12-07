@@ -86,6 +86,7 @@ def generate(source, overrides, destination, *, tables=("gpio", "spi")):
         try:
             with os.fdopen(fd, "w", encoding="utf-8", newline="") as stream:
                 stream.write(text)
+            os.chmod(temporary, 0o644)
             os.replace(temporary, target)
         finally:
             Path(temporary).unlink(missing_ok=True)
